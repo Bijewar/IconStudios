@@ -901,6 +901,151 @@
       color: #7F1D1D;
     }
 
+    .booking-form {
+      gap: 1rem;
+    }
+
+    .booking-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .booking-step {
+      min-width: 0;
+    }
+
+    .booking-step .field-group + .field-group {
+      margin-top: 1rem;
+    }
+
+    .screenshot-step {
+      grid-column: 1 / -1;
+    }
+
+    .payment-amount {
+      margin: 0 0 0.35rem;
+      color: var(--deep-rose);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .payment-amount span {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .payment-instructions {
+      margin: 0 0 0.8rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0;
+      padding: 0.75rem;
+      background: #fff;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .qr-quiet-zone {
+      width: min(100%, 232px);
+      height: auto;
+      aspect-ratio: 405 / 412;
+      padding: 12px;
+      background: #fff;
+      border: 0;
+    }
+
+    .qr-quiet-zone img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: none;
+      transform: none;
+    }
+
+    .qr-download {
+      min-height: 40px;
+      text-align: center;
+    }
+
+    .qr-status-note {
+      margin: 0.5rem 0 0;
+      color: var(--deep-rose);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .upload-dropzone {
+      position: relative;
+      min-height: 76px;
+    }
+
+    .upload-prompt {
+      display: flex;
+      min-height: 42px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      color: var(--icon-black);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .upload-prompt span {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .upload-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .upload-dropzone:focus-within .upload-prompt {
+      outline: 2px solid var(--icon-black);
+      outline-offset: 3px;
+    }
+
+    .registration-response {
+      display: none;
+    }
+
+    .form-honeypot {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #submit-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
     /* ==========================================================================
        9. MINIMAL FOOTER
        ========================================================================== */
@@ -922,6 +1067,25 @@
       .footer-inner {
         flex-direction: row;
         align-items: center;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .booking-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .screenshot-step {
+        grid-column: auto;
+      }
+
+      .qr-card {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .qr-quiet-zone {
+        width: 100%;
       }
     }
 
@@ -1232,57 +1396,20 @@
         </div>
 
         <div class="booking-surface reveal">
-          <!-- Preview Mode Safeguard Banner (controlled by EVENT_CONFIG.BOOKING_ENABLED) -->
           <div id="preview-banner" class="preview-banner" role="status">
             <span class="preview-banner-dot" aria-hidden="true"></span>
             <div>
-              <strong>Preview Mode:</strong> Registration is currently in preview mode and will open once payment &amp; backend verification are complete. You may still test field validation and screenshot preview below.
+              <strong>Registration status:</strong>
+              <span id="backend-status-message">The registration service is not configured yet. Payment screenshots are never treated as payment verification.</span>
             </div>
           </div>
 
-          <div class="booking-grid">
-            <!-- Step 1: Payment -->
-            <div>
-              <p class="step-eyebrow">Step 1 · Payment</p>
-              <h3 class="step-heading">Scan &amp; Pay via UPI</h3>
-              <span class="fee-badge">Only ₹99 — Service Fee</span>
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="booking-grid">
+              <section class="booking-step" aria-labelledby="details-step-heading">
+                <p class="step-eyebrow">Step 1 · Your details</p>
+                <h3 id="details-step-heading" class="step-heading">Who’s joining?</h3>
 
-              <div class="qr-card">
-                <div class="qr-quiet-zone" id="qr-container">
-                  <img
-                    id="qr-image"
-                    src="assets/qr.jpeg"
-                    alt="ICON STUDIOS UPI QR code for ₹99 workshop service fee"
-                    width="405"
-                    height="412"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div class="qr-placeholder" aria-hidden="true">
-                    <strong>qr.jpeg</strong>
-                    <span>Owner-supplied PhonePe UPI QR (place in <code>assets/</code>)</span>
-                  </div>
-                </div>
-                <p id="qr-status-note" class="qr-status-note">
-                  Preview Mode — QR verification pending organizer confirmation
-                </p>
-              </div>
-
-              <ul class="payment-notes">
-                <li>UPI QR only. No payment gateway or extra charges.</li>
-                <li>Never share UPI PINs or OTPs with anyone.</li>
-                <li>Take a screenshot of the completed ₹99 payment to upload in Step 2.</li>
-                <li>All payments are verified manually by the organizer.</li>
-              </ul>
-            </div>
-
-            <!-- Step 2: Native Registration Form -->
-            <div>
-              <p class="step-eyebrow">Step 2 · Details</p>
-              <h3 class="step-heading">Submit Registration</h3>
-
-              <form id="booking-form" class="booking-form" novalidate>
-                <!-- Full Name -->
                 <div class="field-group">
                   <label for="full-name" class="field-label">Full Name *</label>
                   <input
@@ -1300,7 +1427,6 @@
                   <p id="full-name-error" class="field-error" role="alert"></p>
                 </div>
 
-                <!-- WhatsApp Number -->
                 <div class="field-group">
                   <label for="whatsapp" class="field-label">WhatsApp Number *</label>
                   <input
@@ -1315,12 +1441,39 @@
                     aria-describedby="whatsapp-hint whatsapp-error"
                   />
                   <p id="whatsapp-hint" class="field-hint">
-                    10-digit Indian mobile numbers are automatically formatted to +91.
+                    Enter a 10-digit Indian mobile number.
                   </p>
                   <p id="whatsapp-error" class="field-error" role="alert"></p>
                 </div>
+              </section>
 
-                <!-- Payment Screenshot -->
+              <section class="booking-step payment-step" aria-labelledby="payment-step-heading">
+                <p class="step-eyebrow">Step 2 · UPI payment</p>
+                <h3 id="payment-step-heading" class="step-heading">Pay ₹99 only</h3>
+                <p class="payment-amount">₹99 <span>Service Fee</span></p>
+                <p class="payment-instructions">Scan this original QR using PhonePe or any UPI app. Payment is manually verified by the organizer.</p>
+
+                <div class="qr-card">
+                  <div class="qr-quiet-zone" id="qr-container">
+                    <img
+                      id="qr-image"
+                      src="assets/1000465418.jpg"
+                      alt="Original ICON STUDIOS UPI QR code for the ₹99 service fee"
+                      width="405"
+                      height="412"
+                      decoding="async"
+                    />
+                  </div>
+                  <a class="btn btn-outline btn-compact qr-download" href="assets/1000465418.jpg" download="1000465418.jpg">
+                    Download QR Code
+                  </a>
+                </div>
+                <p id="qr-status-note" class="qr-status-note">Payment is manually verified after registration.</p>
+              </section>
+
+              <section class="booking-step screenshot-step" aria-labelledby="screenshot-step-heading">
+                <p class="step-eyebrow">Step 3 · Payment screenshot</p>
+                <h3 id="screenshot-step-heading" class="step-heading">Upload your payment proof</h3>
                 <div class="field-group">
                   <label for="screenshot" class="field-label">Payment Screenshot *</label>
                   <div class="upload-dropzone">
@@ -1352,37 +1505,31 @@
                         </div>
                       </div>
                     </div>
+                    <label class="upload-prompt" for="screenshot">Choose payment screenshot <span>JPEG, PNG or WebP · max 5 MB</span></label>
                   </div>
                   <p id="screenshot-hint" class="field-hint">
-                    Accepted formats: JPEG, PNG, or WebP up to 5 MB.
+                    Never share your UPI PIN or OTP. Upload only the successful payment receipt.
                   </p>
                   <p id="screenshot-error" class="field-error" role="alert"></p>
                 </div>
-
-                <!-- Privacy Notice -->
-                <p class="privacy-notice">
-                  Your name, WhatsApp number, and payment screenshot are shared only with the ICON STUDIOS organizer for workshop registration and manual payment verification. Please crop out any unrelated financial or personal information before uploading.
-                </p>
-
-                <!-- Accessible Status Region -->
-                <div
-                  id="form-status"
-                  class="form-status"
-                  role="status"
-                  aria-live="polite"
-                ></div>
-
-                <!-- Submit Button -->
-                <button
-                  type="submit"
-                  id="submit-btn"
-                  class="btn btn-primary"
-                >
-                  Submit Registration — ₹99
-                </button>
-              </form>
+              </section>
             </div>
-          </div>
+
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="privacy-notice">
+              Your name, WhatsApp number, and payment screenshot are used only to register you, verify the ₹99 payment, and notify the ICON STUDIOS organizer. The screenshot is stored in the organizer’s private Drive folder; please crop out unrelated personal or financial information.
+            </p>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              Submit Registration
+            </button>
+          </form>
+          <iframe id="registration-response" name="registration-response" title="Registration response" class="registration-response" hidden></iframe>
         </div>
       </div>
     </section>
@@ -1439,9 +1586,7 @@
         TIME_TEXT: "5:00–7:00 PM IST",
         LOCATION_PUBLIC: "ICON STUDIOS, Beside Aura Mall, Trilanga, Bhopal",
         FEE_INR: 99,
-        BOOKING_ENABLED: false, // Launch safeguard: enable only after end-to-end verification
-        QR_VERIFIED: false,     // Launch safeguard: enable only after organizer QR confirmation
-        RELAY_ENDPOINT: "/api/register",
+        APPS_SCRIPT_URL: "",
         MAX_FILE_BYTES: 5 * 1024 * 1024, // 5 MB
         ALLOWED_MIME_TYPES: ["image/jpeg", "image/png", "image/webp"],
         ASSETS: {
@@ -1449,7 +1594,7 @@
           HERO: "assets/fir.png",
           GROUP: "assets/grp.jpg",
           COLLAGE: "assets/pr2.jpg",
-          QR: "assets/qr.jpeg"
+          QR: "assets/1000465418.jpg"
         }
       };
 
@@ -1550,8 +1695,6 @@
       /* ----------------------------------------------------------------------
          5. BOOKING SAFEGUARD STATE & VALIDATION
          ---------------------------------------------------------------------- */
-      const previewBanner = document.getElementById("preview-banner");
-      const qrStatusNote = document.getElementById("qr-status-note");
       const form = document.getElementById("booking-form");
       const fullNameInput = document.getElementById("full-name");
       const whatsappInput = document.getElementById("whatsapp");
@@ -1568,29 +1711,32 @@
       const fileMeta = document.getElementById("upload-file-meta");
       const replaceFileBtn = document.getElementById("replace-file-btn");
       const removeFileBtn = document.getElementById("remove-file-btn");
+      const responseFrame = document.getElementById("registration-response");
+      const backendStatusMessage = document.getElementById("backend-status-message");
 
-      // Apply config-driven safeguards
-      if (EVENT_CONFIG.BOOKING_ENABLED) {
-        previewBanner.hidden = true;
-      } else {
-        submitBtn.disabled = true;
-        submitBtn.setAttribute("aria-disabled", "true");
-        submitBtn.textContent = "Registration Opening Soon (Preview Mode)";
-      }
-
-      if (EVENT_CONFIG.QR_VERIFIED && qrStatusNote) {
-        qrStatusNote.textContent = "Verified UPI QR · Pay ₹" + EVENT_CONFIG.FEE_INR;
-      }
-
-      // Idempotency key preserved across recoverable retries
+      // Reuse the pending key for retries so a saved registration is never duplicated.
       function generateIdempotencyKey() {
         if (window.crypto && typeof window.crypto.randomUUID === "function") {
           return window.crypto.randomUUID();
         }
-        return "idemp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 11);
+        return "idemp-" + Date.now() + "-" + window.crypto.getRandomValues(new Uint32Array(2)).join("");
       }
 
-      let currentIdempotencyKey = generateIdempotencyKey();
+      const IDEMPOTENCY_STORAGE_KEY = "icon-studios-pending-registration";
+      function getIdempotencyKey() {
+        try {
+          let key = localStorage.getItem(IDEMPOTENCY_STORAGE_KEY);
+          if (!key) {
+            key = generateIdempotencyKey();
+            localStorage.setItem(IDEMPOTENCY_STORAGE_KEY, key);
+          }
+          return key;
+        } catch (_) {
+          return generateIdempotencyKey();
+        }
+      }
+
+      let currentIdempotencyKey = getIdempotencyKey();
       let isSubmitting = false;
       let activePreviewUrl = null;
 
@@ -1709,8 +1855,100 @@
         formStatus.textContent = message;
       }
 
+      function isAppsScriptUrl(value) {
+        try {
+          const url = new URL(value);
+          return url.protocol === "https:" &&
+            url.hostname === "script.google.com" &&
+            /^\/macros\/s\/[^/]+\/exec\/?$/.test(url.pathname);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      if (isAppsScriptUrl(EVENT_CONFIG.APPS_SCRIPT_URL)) {
+        backendStatusMessage.textContent =
+          "A registration service URL is configured. Confirmation appears only after the organizer’s Sheet, private Drive folder, and notification email are updated.";
+      }
+
+      function readScreenshot(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.addEventListener("load", () => {
+            const result = String(reader.result || "");
+            const separator = result.indexOf(",");
+            if (separator < 0) {
+              reject(new Error("Could not read the selected screenshot."));
+              return;
+            }
+            resolve({
+              base64: result.slice(separator + 1),
+              mimeType: file.type,
+              name: file.name
+            });
+          });
+          reader.addEventListener("error", () => reject(new Error("Could not read the selected screenshot.")));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function sendToAppsScript(payload) {
+        return new Promise((resolve, reject) => {
+          const nonceBytes = new Uint8Array(16);
+          window.crypto.getRandomValues(nonceBytes);
+          payload.nonce = Array.from(nonceBytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+
+          let settled = false;
+          let transport = null;
+          const timeout = window.setTimeout(() => finish(new Error(
+            "The registration service did not respond in time. Your details are preserved; retry to check the same registration."
+          )), 90000);
+          function finish(error, result) {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timeout);
+            window.removeEventListener("message", onMessage);
+            if (transport) transport.remove();
+            if (error) reject(error);
+            else resolve(result);
+          }
+          function onMessage(event) {
+            const trustedOrigin = event.origin === "https://script.google.com" ||
+              event.origin.endsWith(".googleusercontent.com");
+            if (!trustedOrigin || !event.data ||
+                event.data.source !== "icon-studios-registration" ||
+                event.data.nonce !== payload.nonce) return;
+            finish(null, event.data);
+          }
+          window.addEventListener("message", onMessage);
+
+          try {
+            transport = document.createElement("form");
+            transport.method = "POST";
+            transport.action = EVENT_CONFIG.APPS_SCRIPT_URL;
+            transport.target = responseFrame.name;
+            transport.acceptCharset = "UTF-8";
+            transport.hidden = true;
+            const field = document.createElement("input");
+            field.type = "hidden";
+            field.name = "payload";
+            field.value = JSON.stringify(payload);
+            transport.appendChild(field);
+            const nonceField = document.createElement("input");
+            nonceField.type = "hidden";
+            nonceField.name = "nonce";
+            nonceField.value = payload.nonce;
+            transport.appendChild(nonceField);
+            document.body.appendChild(transport);
+            transport.submit();
+          } catch (error) {
+            finish(new Error("Could not contact the registration service. Your details are preserved; please retry."));
+          }
+        });
+      }
+
       /* ----------------------------------------------------------------------
-         6. FORM SUBMISSION (LIVE WHEN BOOKING_ENABLED === true)
+         6. FORM SUBMISSION (CONFIRM ONLY AFTER BACKEND PERSISTENCE)
          ---------------------------------------------------------------------- */
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -1724,11 +1962,9 @@
           return;
         }
 
-        if (!EVENT_CONFIG.BOOKING_ENABLED) {
-          showFormStatus(
-            "error",
-            "Registration is currently in preview mode and will open once payment & backend verification are complete."
-          );
+        if (!isAppsScriptUrl(EVENT_CONFIG.APPS_SCRIPT_URL)) {
+          backendStatusMessage.textContent = "The registration service is not configured yet. The organizer must deploy the Apps Script backend and set its web-app URL before submissions can be accepted.";
+          showFormStatus("error", "Registration is unavailable until the organizer completes backend setup. Your entries are preserved.");
           return;
         }
 
@@ -1739,50 +1975,37 @@
         formStatus.className = "form-status";
 
         try {
-          const payload = new FormData();
-          payload.append("idempotencyKey", currentIdempotencyKey);
-          payload.append("fullName", fullNameInput.value.trim());
-          payload.append("whatsapp", whatsappInput.value.trim());
-          payload.append("amountInr", String(EVENT_CONFIG.FEE_INR));
-          payload.append("screenshot", screenshotInput.files[0]);
-
-          const response = await fetch(EVENT_CONFIG.RELAY_ENDPOINT, {
-            method: "POST",
-            body: payload
+          const data = await sendToAppsScript({
+            idempotencyKey: currentIdempotencyKey,
+            fullName: fullNameInput.value.trim(),
+            whatsapp: normalizeIndianWhatsApp(whatsappInput.value.trim()),
+            amountInr: EVENT_CONFIG.FEE_INR,
+            screenshot: await readScreenshot(screenshotInput.files[0]),
+            website: document.getElementById("website").value
           });
 
-          let data = null;
-          try {
-            data = await response.json();
-          } catch (_) {
-            data = null;
-          }
-
-          if (response.ok && data && data.ok === true && data.registrationId) {
-            showFormStatus(
-              "success",
-              "Registration received. Payment verification pending. (Ref: " + data.registrationId + ")"
-            );
+          if (data.ok === true && data.registrationId &&
+              data.paymentStatus === "Pending Verification") {
+            showFormStatus("success", "Registration received! Your payment will be manually verified by the ICON STUDIOS team.");
+            document.getElementById("qr-status-note").textContent =
+              "Registration " + data.registrationId + " · Payment status: Pending Verification";
             form.reset();
             clearFilePreview();
+            try {
+              localStorage.removeItem(IDEMPOTENCY_STORAGE_KEY);
+            } catch (_) {
+              // Success is already confirmed by the backend; browser storage is optional.
+            }
             currentIdempotencyKey = generateIdempotencyKey();
           } else {
-            const errMsg =
-              (data && data.error) ||
-              "Unable to confirm registration right now. Your details are preserved—please retry.";
-            showFormStatus("error", errMsg);
+            showFormStatus("error", data.error || "Unable to confirm registration. Your details are preserved; please retry.");
           }
         } catch (_) {
-          showFormStatus(
-            "error",
-            "Network error while submitting. Your details are preserved—please try again."
-          );
+          showFormStatus("error", "Network error while submitting. Your details are preserved; please retry.");
         } finally {
           isSubmitting = false;
-          if (EVENT_CONFIG.BOOKING_ENABLED) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Submit Registration — ₹" + EVENT_CONFIG.FEE_INR;
-          }
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Registration";
         }
       });
     })();
