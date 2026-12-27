@@ -431,14 +431,19 @@
       aspect-ratio: 4 / 5;
       max-width: 420px;
       margin-inline: auto;
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse 85% 70% at 50% 34%, #F7ECEB 0%, var(--rose-mist) 56%, var(--dusty-rose) 100%);
-      box-shadow: 0 30px 60px -32px rgba(69, 38, 46, 0.55);
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      overflow: visible;
     }
 
     .editorial-frame--hero img {
-      filter: drop-shadow(0 18px 22px rgba(74, 42, 50, 0.2));
+      filter: none;
+    }
+
+    .editorial-frame--hero:hover img {
+      transform: none;
     }
 
     @media (min-width: 900px) {
