@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ICON STUDIOS — Grand Opening Workshop | 31 January 2027</title>
+  <meta
+    name="description"
+    content="ICON STUDIOS Grand Opening Workshop on Sunday, 31 January 2027, 5:00–7:00 PM IST at Beside Aura Mall, Trilanga, Bhopal. Service fee only ₹99."
+  />
+
+  <!-- Google Fonts: Instrument Serif (Regular & Italic) + Manrope (400–700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (LOCKED PALETTE & TYPOGRAPHY)
+       ========================================================================== */
+    :root {
+      /* Locked Palette */
+      --soft-ivory: #FAF5F3;
+      --rose-mist: #E8D1D3;
+      --dusty-rose: #C49A9F;
+      --deep-rose: #91676F;
+      --icon-black: #111111;
+      --pure-white: #FFFFFF;
+
+      /* Semantic Aliases */
+      --bg-page: var(--soft-ivory);
+      --bg-secondary: var(--rose-mist);
+      --text-primary: var(--icon-black);
+      --text-muted: #4A3D40;
+      --border-hairline: rgba(17, 17, 17, 0.14);
+      --border-rose: rgba(145, 103, 111, 0.32);
+
+      /* Typography */
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Layout & Radii */
+      --container-max: 1160px;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+
+      /* Motion */
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. BASE & RESET
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--icon-black);
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    /* ==========================================================================
+       3. MINIMAL HEADER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 245, 243, 0.94);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.5rem;
+      padding-block: 0.75rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 44px;
+    }
+
+    .brand-logo-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      transition: opacity 200ms var(--ease-editorial);
+    }
+
+    @media (max-width: 480px) {
+      .brand-logo-img {
+        height: 42px;
+      }
+    }
+
+    /* Editorial logo fallback. */
+    .brand-placeholder {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--icon-black);
+      border-radius: 4px;
+      line-height: 1.1;
+      background: var(--soft-ivory);
+    }
+
+    .brand-placeholder-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .brand-placeholder-tagline {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       4. BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background-color 200ms var(--ease-editorial),
+        color 200ms var(--ease-editorial),
+        border-color 200ms var(--ease-editorial),
+        transform 200ms var(--ease-editorial);
+    }
+
+    .btn-primary {
+      background-color: var(--icon-black);
+      color: var(--pure-white);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #292425;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled,
+    .btn-primary[aria-disabled="true"] {
+      background-color: #6B6264;
+      color: rgba(255, 255, 255, 0.85);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--icon-black);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--icon-black);
+      background-color: rgba(17, 17, 17, 0.04);
+    }
+
+    .btn-compact {
+      padding: 0.55rem 1.1rem;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION & SIGNATURE GEOMETRIC BACKGROUND
+       ========================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        135deg,
+        var(--soft-ivory) 0%,
+        var(--rose-mist) 46%,
+        var(--dusty-rose) 100%
+      );
+      padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3.25rem, 7vw, 6rem);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Decorative SVG Geometry Layer */
+    .geo-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .geo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .geo-cluster-upper {
+      transform-origin: 92% 8%;
+      animation: ringBreathe 10s ease-in-out infinite alternate;
+    }
+
+    .geo-cluster-mid {
+      transform-origin: 86% 52%;
+      animation: geoDrift 16s ease-in-out infinite alternate;
+    }
+
+    .geo-cluster-lower {
+      transform-origin: 18% 92%;
+      animation: ringBreathe 12s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes ringBreathe {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      100% {
+        transform: scale(1.035) translate3d(-4px, 4px, 0);
+      }
+    }
+
+    @keyframes geoDrift {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(-8px, -6px, 0) rotate(2deg);
+      }
+    }
+
+    body.motion-paused .geo-cluster-upper,
+    body.motion-paused .geo-cluster-mid,
+    body.motion-paused .geo-cluster-lower {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .geo-cluster-upper,
+      .geo-cluster-mid,
+      .geo-cluster-lower {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .editorial-frame img {
+        transition: none !important;
+      }
+      .editorial-frame:hover img {
+        transform: none !important;
+      }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+
+    .hero-content {
+      max-width: 38rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      margin: 0 0 1rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(3.15rem, 8.2vw, 6.25rem);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      color: var(--icon-black);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-meta {
+      font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+      font-weight: 500;
+      color: var(--icon-black);
+      margin: 0 0 1.75rem;
+      max-width: 34rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .hero-cta-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Editorial Photo Frame & Graceful Dev Placeholder */
+    .editorial-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: var(--rose-mist);
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      box-shadow: 0 22px 45px -28px rgba(74, 42, 50, 0.45);
+    }
+
+    .editorial-frame--hero {
+      aspect-ratio: 4 / 5;
+      max-width: 420px;
+      margin-inline: auto;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 85% 70% at 50% 34%, #F7ECEB 0%, var(--rose-mist) 56%, var(--dusty-rose) 100%);
+      box-shadow: 0 30px 60px -32px rgba(69, 38, 46, 0.55);
+    }
+
+    .editorial-frame--hero img {
+      filter: drop-shadow(0 18px 22px rgba(74, 42, 50, 0.2));
+    }
+
+    @media (min-width: 900px) {
+      .editorial-frame--hero {
+        margin-inline: auto 0;
+      }
+    }
+
+    .editorial-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 700ms var(--ease-editorial);
+    }
+
+    .editorial-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    .media-placeholder {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 1.75rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(160deg, var(--soft-ivory) 0%, var(--rose-mist) 100%);
+      color: var(--icon-black);
+    }
+
+    .editorial-frame.is-missing img {
+      display: none;
+    }
+
+    .editorial-frame.is-missing .media-placeholder {
+      display: flex;
+    }
+
+    .media-placeholder-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      margin-bottom: 0.6rem;
+    }
+
+    .media-placeholder-file {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.2;
+      margin: 0 0 0.45rem;
+    }
+
+    .media-placeholder-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 24ch;
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       6. EVENT DETAILS (EDITORIAL TYPOGRAPHIC LIST)
+       ========================================================================== */
+    .section {
+      padding-block: clamp(3.5rem, 7vw, 6rem);
+    }
+
+    .section--rose {
+      background-color: var(--rose-mist);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1.05;
+      margin: 0;
+      color: var(--icon-black);
+    }
+
+    .section-title em {
+      font-style: italic;
+    }
+
+    .details-list {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .details-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 700px) {
+      .details-row {
+        grid-template-columns: 220px 1fr;
+        gap: 2rem;
+        align-items: baseline;
+      }
+    }
+
+    .details-term {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      margin: 0;
+    }
+
+    .details-value {
+      margin: 0;
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+      font-weight: 500;
+      color: var(--icon-black);
+    }
+
+    .details-subnote {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. COMPACT EDITORIAL PHOTO SHOWCASE
+       ========================================================================== */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.5rem, 4vw, 2rem);
+      align-items: center;
+      max-width: 1040px;
+      margin-inline: auto;
+    }
+
+    @media (min-width: 900px) {
+      .showcase-grid {
+        grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+        gap: clamp(1.25rem, 3vw, 2.25rem);
+      }
+    }
+
+    .editorial-frame--group {
+      aspect-ratio: 16 / 9;
+    }
+
+    .editorial-frame--collage {
+      aspect-ratio: 9 / 16;
+    }
+
+    .editorial-frame--group,
+    .editorial-frame--collage {
+      border-radius: 18px;
+    }
+
+    @media (max-width: 899px) {
+      .editorial-frame--collage {
+        max-width: 340px;
+        margin-inline: auto;
+      }
+    }
+
+    /* ==========================================================================
+       8. NATIVE BOOKING & UPI PAYMENT SECTION
+       ========================================================================== */
+    .booking-surface {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .preview-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem 1.2rem;
+      margin-bottom: 2rem;
+      background-color: var(--soft-ivory);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--icon-black);
+    }
+
+    .preview-banner-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--deep-rose);
+      flex-shrink: 0;
+      margin-top: 0.45rem;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    @media (min-width: 860px) {
+      .booking-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: start;
+      }
+    }
+
+    .step-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      margin: 0 0 0.4rem;
+    }
+
+    .step-heading {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+      line-height: 1.1;
+      margin: 0 0 0.75rem;
+    }
+
+    .fee-badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--soft-ivory);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Crisp Unanimated QR Container with Generous White Quiet Zone */
+    .qr-card {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      max-width: 300px;
+      margin-bottom: 1.25rem;
+    }
+
+    .qr-quiet-zone {
+      background-color: var(--pure-white);
+      padding: 16px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(17, 17, 17, 0.08);
+    }
+
+    .qr-quiet-zone img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .qr-quiet-zone.is-missing img {
+      display: none;
+    }
+
+    .qr-quiet-zone.is-missing .qr-placeholder {
+      display: flex;
+    }
+
+    .qr-status-note {
+      margin: 0.85rem 0 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--deep-rose);
+      text-align: center;
+    }
+
+    .payment-notes {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .payment-notes li + li {
+      margin-top: 0.4rem;
+    }
+
+    /* Native Form */
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--icon-black);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid rgba(17, 17, 17, 0.24);
+      border-radius: var(--radius-sm);
+      background-color: var(--pure-white);
+      color: var(--icon-black);
+      font-size: 0.96rem;
+      transition: border-color 160ms ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--icon-black);
+      box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.1);
+    }
+
+    .field-input[aria-invalid="true"] {
+      border-color: #9B1C1C;
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .field-error {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #9B1C1C;
+      margin: 0;
+      min-height: 1.1em;
+    }
+
+    /* File Upload & Preview */
+    .upload-dropzone {
+      border: 1px dashed rgba(17, 17, 17, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      background-color: var(--soft-ivory);
+      text-align: center;
+    }
+
+    .upload-input {
+      width: 100%;
+      font-size: 0.88rem;
+    }
+
+    .upload-preview-wrap {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.75rem;
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      text-align: left;
+    }
+
+    .upload-preview-wrap.is-visible {
+      display: block;
+    }
+
+    .upload-preview-img {
+      max-height: 220px;
+      width: auto;
+      margin-inline: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .upload-preview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .upload-preview-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .privacy-notice {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      padding: 0.85rem 1rem;
+      background-color: var(--soft-ivory);
+      border-radius: var(--radius-sm);
+      margin: 0;
+    }
+
+    .form-status {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    .form-status--success {
+      background-color: #EDF7ED;
+      border: 1px solid #2E7D32;
+      color: #1B5E20;
+    }
+
+    .form-status--error {
+      background-color: #FDECEC;
+      border: 1px solid #9B1C1C;
+      color: #7F1D1D;
+    }
+
+    /* ==========================================================================
+       9. MINIMAL FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--soft-ivory);
+      padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom));
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .footer-title {
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .footer-tagline {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      margin: 0;
+    }
+
+    .footer-location {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0.35rem 0 0;
+    }
+
+    /* ==========================================================================
+       10. STICKY MOBILE CTA BAR
+       ========================================================================== */
+    .mobile-sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: rgba(250, 245, 243, 0.96);
+      border-top: 1px solid var(--border-hairline);
+      padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 240ms var(--ease-editorial), opacity 240ms var(--ease-editorial);
+    }
+
+    .mobile-sticky-cta.is-hidden {
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mobile-sticky-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .mobile-sticky-meta strong {
+      font-size: 0.92rem;
+    }
+
+    .mobile-sticky-meta span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-cta {
+        display: none;
+      }
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 500ms var(--ease-editorial), transform 500ms var(--ease-editorial);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       MINIMAL HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="ICON STUDIOS — IN CHASE OF NAME">
+        <img
+          id="header-logo-img"
+          class="brand-logo-img"
+          src="assets/logo.png"
+          alt="ICON STUDIOS — IN CHASE OF NAME"
+          width="295"
+          height="128"
+        />
+        <span id="header-logo-placeholder" class="brand-placeholder" hidden>
+          <span class="brand-placeholder-title">ICON STUDIOS</span>
+          <span class="brand-placeholder-tagline">IN CHASE OF NAME</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="#booking" class="btn btn-primary btn-compact" id="header-cta">
+          Book — ₹99
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO SECTION + SIGNATURE GEOMETRIC SVG BACKGROUND
+         ====================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <!-- Signature Geometric Linework (Locked Palette: Soft Ivory #FAF5F3) -->
+      <div class="geo-layer" aria-hidden="true">
+        <svg
+          class="geo-svg"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Upper-Right Large Cropped Concentric Ring Cluster -->
+          <g class="geo-cluster-upper" stroke="#FAF5F3" stroke-width="1.1" opacity="0.58">
+            <circle cx="1320" cy="70" r="140" />
+            <circle cx="1320" cy="70" r="190" />
+            <circle cx="1320" cy="70" r="240" />
+            <circle cx="1320" cy="70" r="290" />
+            <circle cx="1320" cy="70" r="340" />
+            <circle cx="1320" cy="70" r="390" />
+            <circle cx="1320" cy="70" r="440" />
+          </g>
+
+          <!-- Right-Middle Smaller Concentric Ring Cluster -->
+          <g class="geo-cluster-mid" stroke="#FAF5F3" stroke-width="0.95" opacity="0.46">
+            <circle cx="1220" cy="500" r="55" />
+            <circle cx="1220" cy="500" r="85" />
+            <circle cx="1220" cy="500" r="115" />
+            <circle cx="1220" cy="500" r="145" />
+            <circle cx="1220" cy="500" r="175" />
+          </g>
+
+          <!-- Lower-Edge Nested Rounded-Diamond Contour Cluster -->
+          <g class="geo-cluster-lower" stroke="#FAF5F3" stroke-width="1" opacity="0.52">
+            <rect x="130" y="730" width="120" height="120" rx="28" transform="rotate(45 190 790)" />
+            <rect x="100" y="700" width="180" height="180" rx="40" transform="rotate(45 190 790)" />
+            <rect x="70" y="670" width="240" height="240" rx="52" transform="rotate(45 190 790)" />
+            <rect x="40" y="640" width="300" height="300" rx="64" transform="rotate(45 190 790)" />
+            <rect x="10" y="610" width="360" height="360" rx="76" transform="rotate(45 190 790)" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">ICON STUDIOS PRESENTS</p>
+          <h1 id="hero-heading" class="hero-title">
+            Grand Opening <em>Workshop</em>
+          </h1>
+          <p class="hero-meta">
+            Sunday, 31 January 2027 · 5:00–7:00 PM IST · Trilanga, Bhopal
+          </p>
+          <div class="hero-cta-group">
+            <a href="#booking" class="btn btn-primary" id="hero-cta">
+              Reserve Your Spot — Only ₹99
+            </a>
+            <p class="hero-cta-note">
+              Service fee only · Manual UPI verification
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary Hero Photograph Slot -->
+        <div class="editorial-frame editorial-frame--hero" data-media-frame>
+          <img
+            src="assets/fir.png"
+            alt="Cutout editorial portrait of a seated dancer in a dark graphic sweatshirt and jeans"
+            width="1200"
+            height="1500"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="media-placeholder" aria-hidden="true">
+            <span class="media-placeholder-tag">Primary Hero Photograph</span>
+            <p class="media-placeholder-file">fir.png</p>
+            <p class="media-placeholder-desc">
+              Editorial cutout portrait — drop original file into <code>assets/</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EVENT DETAILS (EDITORIAL TYPOGRAPHIC LIST)
+         ====================================================================== -->
+    <section class="section" aria-labelledby="details-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Event Information</p>
+          <h2 id="details-heading" class="section-title">
+            Workshop <em>Details</em>
+          </h2>
+        </div>
+
+        <dl class="details-list reveal">
+          <div class="details-row">
+            <dt class="details-term">Date</dt>
+            <dd class="details-value">Sunday, 31 January 2027</dd>
+          </div>
+          <div class="details-row">
+            <dt class="details-term">Time</dt>
+            <dd class="details-value">5:00 – 7:00 PM (Asia/Kolkata)</dd>
+          </div>
+          <div class="details-row">
+            <dt class="details-term">Song</dt>
+            <dd class="details-value">TBA</dd>
+          </div>
+          <div class="details-row">
+            <dt class="details-term">Location</dt>
+            <dd class="details-value">
+              ICON STUDIOS, Beside Aura Mall, Trilanga, Bhopal
+              <span class="details-subnote">
+                Exact studio address will be shared on 31 January only.
+              </span>
+            </dd>
+          </div>
+          <div class="details-row">
+            <dt class="details-term">Booking Fee</dt>
+            <dd class="details-value">
+              Only ₹99 — Service Fee
+              <span class="details-subnote">
+                No extra charges. UPI QR payment with manual organizer verification.
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         COMPACT EDITORIAL PHOTO SHOWCASE
+         ====================================================================== -->
+    <section class="section section--rose" aria-label="Workshop Photography">
+      <div class="container">
+        <div class="showcase-grid">
+          <div class="editorial-frame editorial-frame--group reveal" data-media-frame>
+            <img
+              src="assets/grp.jpg"
+              alt="Group photo of workshop attendees posing together at ICON STUDIOS"
+              width="1760"
+              height="990"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="media-placeholder" aria-hidden="true">
+              <span class="media-placeholder-tag">Group Photo</span>
+              <p class="media-placeholder-file">grp.jpg</p>
+              <p class="media-placeholder-desc">
+                Group photo of the ICON STUDIOS community — drop original file into <code>assets/</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="editorial-frame editorial-frame--collage reveal" data-media-frame>
+            <img
+              src="assets/pr2.jpg"
+              alt="Layered cinematic dance collage in a burgundy leather jacket"
+              width="1080"
+              height="1920"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="media-placeholder" aria-hidden="true">
+              <span class="media-placeholder-tag">Editorial Showcase</span>
+              <p class="media-placeholder-file">pr2.jpg</p>
+              <p class="media-placeholder-desc">
+                Layered cinematic dance collage — drop original file into <code>assets/</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         NATIVE BOOKING & UPI PAYMENT SECTION
+         ====================================================================== -->
+    <section id="booking" class="section" aria-labelledby="booking-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Registration</p>
+          <h2 id="booking-heading" class="section-title">
+            Reserve Your <em>Spot</em>
+          </h2>
+        </div>
+
+        <div class="booking-surface reveal">
+          <!-- Preview Mode Safeguard Banner (controlled by EVENT_CONFIG.BOOKING_ENABLED) -->
+          <div id="preview-banner" class="preview-banner" role="status">
+            <span class="preview-banner-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Preview Mode:</strong> Registration is currently in preview mode and will open once payment &amp; backend verification are complete. You may still test field validation and screenshot preview below.
+            </div>
+          </div>
+
+          <div class="booking-grid">
+            <!-- Step 1: Payment -->
+            <div>
+              <p class="step-eyebrow">Step 1 · Payment</p>
+              <h3 class="step-heading">Scan &amp; Pay via UPI</h3>
+              <span class="fee-badge">Only ₹99 — Service Fee</span>
+
+              <div class="qr-card">
+                <div class="qr-quiet-zone" id="qr-container">
+                  <img
+                    id="qr-image"
+                    src="assets/qr.jpeg"
+                    alt="ICON STUDIOS UPI QR code for ₹99 workshop service fee"
+                    width="405"
+                    height="412"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="qr-placeholder" aria-hidden="true">
+                    <strong>qr.jpeg</strong>
+                    <span>Owner-supplied PhonePe UPI QR (place in <code>assets/</code>)</span>
+                  </div>
+                </div>
+                <p id="qr-status-note" class="qr-status-note">
+                  Preview Mode — QR verification pending organizer confirmation
+                </p>
+              </div>
+
+              <ul class="payment-notes">
+                <li>UPI QR only. No payment gateway or extra charges.</li>
+                <li>Never share UPI PINs or OTPs with anyone.</li>
+                <li>Take a screenshot of the completed ₹99 payment to upload in Step 2.</li>
+                <li>All payments are verified manually by the organizer.</li>
+              </ul>
+            </div>
+
+            <!-- Step 2: Native Registration Form -->
+            <div>
+              <p class="step-eyebrow">Step 2 · Details</p>
+              <h3 class="step-heading">Submit Registration</h3>
+
+              <form id="booking-form" class="booking-form" novalidate>
+                <!-- Full Name -->
+                <div class="field-group">
+                  <label for="full-name" class="field-label">Full Name *</label>
+                  <input
+                    id="full-name"
+                    name="fullName"
+                    type="text"
+                    class="field-input"
+                    autocomplete="name"
+                    placeholder="Enter your full name"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    aria-describedby="full-name-error"
+                  />
+                  <p id="full-name-error" class="field-error" role="alert"></p>
+                </div>
+
+                <!-- WhatsApp Number -->
+                <div class="field-group">
+                  <label for="whatsapp" class="field-label">WhatsApp Number *</label>
+                  <input
+                    id="whatsapp"
+                    name="whatsapp"
+                    type="tel"
+                    inputmode="tel"
+                    class="field-input"
+                    autocomplete="tel"
+                    placeholder="+91 98765 43210"
+                    required
+                    aria-describedby="whatsapp-hint whatsapp-error"
+                  />
+                  <p id="whatsapp-hint" class="field-hint">
+                    10-digit Indian mobile numbers are automatically formatted to +91.
+                  </p>
+                  <p id="whatsapp-error" class="field-error" role="alert"></p>
+                </div>
+
+                <!-- Payment Screenshot -->
+                <div class="field-group">
+                  <label for="screenshot" class="field-label">Payment Screenshot *</label>
+                  <div class="upload-dropzone">
+                    <input
+                      id="screenshot"
+                      name="screenshot"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      class="upload-input"
+                      required
+                      aria-describedby="screenshot-hint screenshot-error"
+                    />
+                    <div id="upload-preview-wrap" class="upload-preview-wrap">
+                      <img
+                        id="upload-preview-img"
+                        class="upload-preview-img"
+                        src=""
+                        alt="Selected payment screenshot preview"
+                      />
+                      <div class="upload-preview-meta">
+                        <span id="upload-file-meta"></span>
+                        <div class="upload-preview-actions">
+                          <button type="button" id="replace-file-btn" class="btn btn-outline btn-compact">
+                            Replace
+                          </button>
+                          <button type="button" id="remove-file-btn" class="btn btn-outline btn-compact">
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p id="screenshot-hint" class="field-hint">
+                    Accepted formats: JPEG, PNG, or WebP up to 5 MB.
+                  </p>
+                  <p id="screenshot-error" class="field-error" role="alert"></p>
+                </div>
+
+                <!-- Privacy Notice -->
+                <p class="privacy-notice">
+                  Your name, WhatsApp number, and payment screenshot are shared only with the ICON STUDIOS organizer for workshop registration and manual payment verification. Please crop out any unrelated financial or personal information before uploading.
+                </p>
+
+                <!-- Accessible Status Region -->
+                <div
+                  id="form-status"
+                  class="form-status"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+
+                <!-- Submit Button -->
+                <button
+                  type="submit"
+                  id="submit-btn"
+                  class="btn btn-primary"
+                >
+                  Submit Registration — ₹99
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MINIMAL FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">ICON STUDIOS</p>
+        <p class="footer-tagline">IN CHASE OF NAME</p>
+        <p class="footer-location">Beside Aura Mall, Trilanga, Bhopal</p>
+      </div>
+
+      <button
+        type="button"
+        id="motion-toggle"
+        class="btn btn-outline btn-compact"
+        aria-pressed="false"
+      >
+        Pause motion
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       STICKY MOBILE CTA BAR
+       ======================================================================== -->
+  <div id="mobile-sticky-cta" class="mobile-sticky-cta" role="region" aria-label="Quick booking">
+    <div class="mobile-sticky-meta">
+      <strong>Grand Opening Workshop</strong>
+      <span>31 Jan 2027 · Only ₹99</span>
+    </div>
+    <a href="#booking" class="btn btn-primary btn-compact">Book Now</a>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT (LIGHTWEIGHT VANILLA JS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. CENTRALIZED PUBLIC CONFIGURATION
+         ---------------------------------------------------------------------- */
+      const EVENT_CONFIG = {
+        BRAND: "ICON STUDIOS",
+        TAGLINE: "IN CHASE OF NAME",
+        EVENT_TITLE: "Grand Opening Workshop",
+        DATE_TEXT: "Sunday, 31 January 2027",
+        TIME_TEXT: "5:00–7:00 PM IST",
+        LOCATION_PUBLIC: "ICON STUDIOS, Beside Aura Mall, Trilanga, Bhopal",
+        FEE_INR: 99,
+        BOOKING_ENABLED: false, // Launch safeguard: enable only after end-to-end verification
+        QR_VERIFIED: false,     // Launch safeguard: enable only after organizer QR confirmation
+        RELAY_ENDPOINT: "/api/register",
+        MAX_FILE_BYTES: 5 * 1024 * 1024, // 5 MB
+        ALLOWED_MIME_TYPES: ["image/jpeg", "image/png", "image/webp"],
+        ASSETS: {
+          LOGO: "assets/logo.png",
+          HERO: "assets/fir.png",
+          GROUP: "assets/grp.jpg",
+          COLLAGE: "assets/pr2.jpg",
+          QR: "assets/qr.jpeg"
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. GRACEFUL MEDIA FALLBACKS (DEV PLACEHOLDERS)
+         ---------------------------------------------------------------------- */
+      const headerLogoImg = document.getElementById("header-logo-img");
+      const headerLogoPlaceholder = document.getElementById("header-logo-placeholder");
+
+      if (headerLogoImg && headerLogoPlaceholder) {
+        headerLogoImg.addEventListener("error", () => {
+          headerLogoImg.hidden = true;
+          headerLogoPlaceholder.hidden = false;
+        });
+        if (headerLogoImg.complete && headerLogoImg.naturalWidth === 0) {
+          headerLogoImg.hidden = true;
+          headerLogoPlaceholder.hidden = false;
+        }
+      }
+
+      document.querySelectorAll("[data-media-frame]").forEach((frame) => {
+        const img = frame.querySelector("img");
+        if (!img) return;
+        const markMissing = () => frame.classList.add("is-missing");
+        img.addEventListener("error", markMissing);
+        if (img.complete && img.naturalWidth === 0) markMissing();
+      });
+
+      const qrContainer = document.getElementById("qr-container");
+      const qrImage = document.getElementById("qr-image");
+      if (qrContainer && qrImage) {
+        const markQrMissing = () => qrContainer.classList.add("is-missing");
+        qrImage.addEventListener("error", markQrMissing);
+        if (qrImage.complete && qrImage.naturalWidth === 0) markQrMissing();
+      }
+
+      /* ----------------------------------------------------------------------
+         3. MOTION TOGGLE & SCROLL REVEAL
+         ---------------------------------------------------------------------- */
+      const motionToggle = document.getElementById("motion-toggle");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function setMotionPaused(paused) {
+        document.body.classList.toggle("motion-paused", paused);
+        if (motionToggle) {
+          motionToggle.setAttribute("aria-pressed", String(paused));
+          motionToggle.textContent = paused ? "Play motion" : "Pause motion";
+        }
+      }
+
+      if (prefersReducedMotion.matches) {
+        setMotionPaused(true);
+      }
+
+      if (motionToggle) {
+        motionToggle.addEventListener("click", () => {
+          const isPaused = document.body.classList.contains("motion-paused");
+          setMotionPaused(!isPaused);
+        });
+      }
+
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealItems.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      /* ----------------------------------------------------------------------
+         4. STICKY MOBILE CTA VISIBILITY
+         ---------------------------------------------------------------------- */
+      const bookingSection = document.getElementById("booking");
+      const mobileStickyCta = document.getElementById("mobile-sticky-cta");
+
+      if ("IntersectionObserver" in window && bookingSection && mobileStickyCta) {
+        const bookingObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              mobileStickyCta.classList.toggle("is-hidden", entry.isIntersecting);
+            });
+          },
+          { threshold: 0.08 }
+        );
+        bookingObserver.observe(bookingSection);
+      }
+
+      /* ----------------------------------------------------------------------
+         5. BOOKING SAFEGUARD STATE & VALIDATION
+         ---------------------------------------------------------------------- */
+      const previewBanner = document.getElementById("preview-banner");
+      const qrStatusNote = document.getElementById("qr-status-note");
+      const form = document.getElementById("booking-form");
+      const fullNameInput = document.getElementById("full-name");
+      const whatsappInput = document.getElementById("whatsapp");
+      const screenshotInput = document.getElementById("screenshot");
+      const submitBtn = document.getElementById("submit-btn");
+      const formStatus = document.getElementById("form-status");
+
+      const fullNameError = document.getElementById("full-name-error");
+      const whatsappError = document.getElementById("whatsapp-error");
+      const screenshotError = document.getElementById("screenshot-error");
+
+      const previewWrap = document.getElementById("upload-preview-wrap");
+      const previewImg = document.getElementById("upload-preview-img");
+      const fileMeta = document.getElementById("upload-file-meta");
+      const replaceFileBtn = document.getElementById("replace-file-btn");
+      const removeFileBtn = document.getElementById("remove-file-btn");
+
+      // Apply config-driven safeguards
+      if (EVENT_CONFIG.BOOKING_ENABLED) {
+        previewBanner.hidden = true;
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute("aria-disabled", "true");
+        submitBtn.textContent = "Registration Opening Soon (Preview Mode)";
+      }
+
+      if (EVENT_CONFIG.QR_VERIFIED && qrStatusNote) {
+        qrStatusNote.textContent = "Verified UPI QR · Pay ₹" + EVENT_CONFIG.FEE_INR;
+      }
+
+      // Idempotency key preserved across recoverable retries
+      function generateIdempotencyKey() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+        return "idemp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 11);
+      }
+
+      let currentIdempotencyKey = generateIdempotencyKey();
+      let isSubmitting = false;
+      let activePreviewUrl = null;
+
+      function setFieldError(input, errorEl, message) {
+        errorEl.textContent = message || "";
+        if (message) {
+          input.setAttribute("aria-invalid", "true");
+        } else {
+          input.removeAttribute("aria-invalid");
+        }
+      }
+
+      function validateName() {
+        const val = fullNameInput.value.trim();
+        if (val.length < 2) {
+          setFieldError(fullNameInput, fullNameError, "Please enter your full name (at least 2 characters).");
+          return false;
+        }
+        setFieldError(fullNameInput, fullNameError, "");
+        return true;
+      }
+
+      function normalizeIndianWhatsApp(raw) {
+        const cleaned = raw.replace(/[\s\-().]/g, "");
+        if (/^[6-9]\d{9}$/.test(cleaned)) {
+          return "+91" + cleaned;
+        }
+        if (/^0[6-9]\d{9}$/.test(cleaned)) {
+          return "+91" + cleaned.slice(1);
+        }
+        if (/^91[6-9]\d{9}$/.test(cleaned)) {
+          return "+" + cleaned;
+        }
+        if (/^\+91[6-9]\d{9}$/.test(cleaned)) {
+          return cleaned;
+        }
+        return null;
+      }
+
+      function validateWhatsApp() {
+        const normalized = normalizeIndianWhatsApp(whatsappInput.value.trim());
+        if (!normalized) {
+          setFieldError(
+            whatsappInput,
+            whatsappError,
+            "Enter a valid 10-digit Indian WhatsApp number (e.g., +919876543210)."
+          );
+          return false;
+        }
+        whatsappInput.value = normalized;
+        setFieldError(whatsappInput, whatsappError, "");
+        return true;
+      }
+
+      function clearFilePreview() {
+        if (activePreviewUrl) {
+          URL.revokeObjectURL(activePreviewUrl);
+          activePreviewUrl = null;
+        }
+        previewImg.src = "";
+        fileMeta.textContent = "";
+        previewWrap.classList.remove("is-visible");
+      }
+
+      function validateScreenshot() {
+        const file = screenshotInput.files && screenshotInput.files[0];
+        if (!file) {
+          clearFilePreview();
+          setFieldError(screenshotInput, screenshotError, "Please upload your ₹99 payment screenshot.");
+          return false;
+        }
+
+        if (!EVENT_CONFIG.ALLOWED_MIME_TYPES.includes(file.type)) {
+          clearFilePreview();
+          setFieldError(screenshotInput, screenshotError, "Only JPEG, PNG, or WebP images are allowed.");
+          return false;
+        }
+
+        if (file.size > EVENT_CONFIG.MAX_FILE_BYTES) {
+          clearFilePreview();
+          setFieldError(screenshotInput, screenshotError, "File exceeds 5 MB limit. Please upload a smaller image.");
+          return false;
+        }
+
+        setFieldError(screenshotInput, screenshotError, "");
+        return true;
+      }
+
+      function updateFilePreview() {
+        if (!validateScreenshot()) return;
+        const file = screenshotInput.files[0];
+        if (activePreviewUrl) URL.revokeObjectURL(activePreviewUrl);
+        activePreviewUrl = URL.createObjectURL(file);
+        previewImg.src = activePreviewUrl;
+        const sizeKB = Math.max(1, Math.round(file.size / 1024));
+        fileMeta.textContent = file.name + " (" + sizeKB + " KB)";
+        previewWrap.classList.add("is-visible");
+      }
+
+      fullNameInput.addEventListener("blur", validateName);
+      whatsappInput.addEventListener("blur", validateWhatsApp);
+      screenshotInput.addEventListener("change", updateFilePreview);
+
+      replaceFileBtn.addEventListener("click", () => {
+        screenshotInput.click();
+      });
+
+      removeFileBtn.addEventListener("click", () => {
+        screenshotInput.value = "";
+        clearFilePreview();
+        setFieldError(screenshotInput, screenshotError, "");
+      });
+
+      function showFormStatus(type, message) {
+        formStatus.className = "form-status is-visible form-status--" + type;
+        formStatus.textContent = message;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. FORM SUBMISSION (LIVE WHEN BOOKING_ENABLED === true)
+         ---------------------------------------------------------------------- */
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const isNameValid = validateName();
+        const isWaValid = validateWhatsApp();
+        const isFileValid = validateScreenshot();
+
+        if (!isNameValid || !isWaValid || !isFileValid) {
+          showFormStatus("error", "Please correct the highlighted fields before submitting.");
+          return;
+        }
+
+        if (!EVENT_CONFIG.BOOKING_ENABLED) {
+          showFormStatus(
+            "error",
+            "Registration is currently in preview mode and will open once payment & backend verification are complete."
+          );
+          return;
+        }
+
+        if (isSubmitting) return;
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting…";
+        formStatus.className = "form-status";
+
+        try {
+          const payload = new FormData();
+          payload.append("idempotencyKey", currentIdempotencyKey);
+          payload.append("fullName", fullNameInput.value.trim());
+          payload.append("whatsapp", whatsappInput.value.trim());
+          payload.append("amountInr", String(EVENT_CONFIG.FEE_INR));
+          payload.append("screenshot", screenshotInput.files[0]);
+
+          const response = await fetch(EVENT_CONFIG.RELAY_ENDPOINT, {
+            method: "POST",
+            body: payload
+          });
+
+          let data = null;
+          try {
+            data = await response.json();
+          } catch (_) {
+            data = null;
+          }
+
+          if (response.ok && data && data.ok === true && data.registrationId) {
+            showFormStatus(
+              "success",
+              "Registration received. Payment verification pending. (Ref: " + data.registrationId + ")"
+            );
+            form.reset();
+            clearFilePreview();
+            currentIdempotencyKey = generateIdempotencyKey();
+          } else {
+            const errMsg =
+              (data && data.error) ||
+              "Unable to confirm registration right now. Your details are preserved—please retry.";
+            showFormStatus("error", errMsg);
+          }
+        } catch (_) {
+          showFormStatus(
+            "error",
+            "Network error while submitting. Your details are preserved—please try again."
+          );
+        } finally {
+          isSubmitting = false;
+          if (EVENT_CONFIG.BOOKING_ENABLED) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Registration — ₹" + EVENT_CONFIG.FEE_INR;
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

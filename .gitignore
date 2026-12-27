@@ -1,0 +1,7 @@
+# Raw source images kept locally; the site uses optimized files in assets/
+pr*.[jJ][pP][eE][gG]
+pr*.png
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
