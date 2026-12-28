@@ -585,45 +585,6 @@
     }
 
     /* ==========================================================================
-       7. COMPACT EDITORIAL PHOTO SHOWCASE
-       ========================================================================== */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(1.5rem, 4vw, 2rem);
-      align-items: center;
-      max-width: 1040px;
-      margin-inline: auto;
-    }
-
-    @media (min-width: 900px) {
-      .showcase-grid {
-        grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-        gap: clamp(1.25rem, 3vw, 2.25rem);
-      }
-    }
-
-    .editorial-frame--group {
-      aspect-ratio: 16 / 9;
-    }
-
-    .editorial-frame--collage {
-      aspect-ratio: 9 / 16;
-    }
-
-    .editorial-frame--group,
-    .editorial-frame--collage {
-      border-radius: 18px;
-    }
-
-    @media (max-width: 899px) {
-      .editorial-frame--collage {
-        max-width: 340px;
-        margin-inline: auto;
-      }
-    }
-
-    /* ==========================================================================
        8. NATIVE BOOKING & UPI PAYMENT SECTION
        ========================================================================== */
     .booking-surface {
@@ -1327,18 +1288,18 @@
         <!-- Primary Hero Photograph Slot -->
         <div class="editorial-frame editorial-frame--hero" data-media-frame>
           <img
-            src="assets/fir.png"
-            alt="Cutout editorial portrait of a seated dancer in a dark graphic sweatshirt and jeans"
-            width="1200"
-            height="1500"
+            src="Prakhar.JPEG"
+            alt="Grand Opening Workshop poster featuring Prakhar Shrivastava"
+            width="2528"
+            height="3160"
             fetchpriority="high"
             decoding="async"
           />
           <div class="media-placeholder" aria-hidden="true">
             <span class="media-placeholder-tag">Primary Hero Photograph</span>
-            <p class="media-placeholder-file">fir.png</p>
+            <p class="media-placeholder-file">Prakhar.JPEG</p>
             <p class="media-placeholder-desc">
-              Editorial cutout portrait — drop original file into <code>assets/</code>.
+              Grand Opening Workshop poster featuring Prakhar Shrivastava.
             </p>
           </div>
         </div>
@@ -1389,51 +1350,6 @@
             </dd>
           </div>
         </dl>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         COMPACT EDITORIAL PHOTO SHOWCASE
-         ====================================================================== -->
-    <section class="section section--rose" aria-label="Workshop Photography">
-      <div class="container">
-        <div class="showcase-grid">
-          <div class="editorial-frame editorial-frame--group reveal" data-media-frame>
-            <img
-              src="assets/grp.jpg"
-              alt="Group photo of workshop attendees posing together at ICON STUDIOS"
-              width="1760"
-              height="990"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="media-placeholder" aria-hidden="true">
-              <span class="media-placeholder-tag">Group Photo</span>
-              <p class="media-placeholder-file">grp.jpg</p>
-              <p class="media-placeholder-desc">
-                Group photo of the ICON STUDIOS community — drop original file into <code>assets/</code>.
-              </p>
-            </div>
-          </div>
-
-          <div class="editorial-frame editorial-frame--collage reveal" data-media-frame>
-            <img
-              src="assets/pr2.jpg"
-              alt="Layered cinematic dance collage in a burgundy leather jacket"
-              width="1080"
-              height="1920"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="media-placeholder" aria-hidden="true">
-              <span class="media-placeholder-tag">Editorial Showcase</span>
-              <p class="media-placeholder-file">pr2.jpg</p>
-              <p class="media-placeholder-desc">
-                Layered cinematic dance collage — drop original file into <code>assets/</code>.
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1661,14 +1577,12 @@
         LOCATION_PUBLIC: "ICON STUDIOS, Beside Aura Mall, Trilanga, Bhopal",
         FEE_INR: 99,
         DEPLOYED_APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycby6v03KLL-XxOpVwW0ZsM0BHc0sMk6EyzLYw-lgQlpQtM-pjYyv9MJAVqiwM735INz_/exec",
-        APPS_SCRIPT_URL: "",
+        APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycby6v03KLL-XxOpVwW0ZsM0BHc0sMk6EyzLYw-lgQlpQtM-pjYyv9MJAVqiwM735INz_/exec",
         MAX_FILE_BYTES: 5 * 1024 * 1024, // 5 MB
         ALLOWED_MIME_TYPES: ["image/jpeg", "image/png", "image/webp"],
         ASSETS: {
           LOGO: "assets/logo.png",
-          HERO: "assets/fir.png",
-          GROUP: "assets/grp.jpg",
-          COLLAGE: "assets/pr2.jpg",
+          HERO: "Prakhar.JPEG",
           QR: "assets/1000465418.jpg"
         }
       };

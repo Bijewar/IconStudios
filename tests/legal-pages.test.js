@@ -52,7 +52,7 @@ assert.match(home, /href="terms\/">Terms of Service/);
 assert.match(home, /id="legal-consent"[\s\S]*?type="checkbox"[\s\S]*?required/);
 assert.match(home, /validateLegalConsent\(\)/);
 assert.match(home, /!hasLegalConsent/);
-assert.match(home, /APPS_SCRIPT_URL: ""/);
+assert.match(home, /APPS_SCRIPT_URL: "https:\/\/script\.google\.com\/macros\/s\/AKfycby6v03KLL-XxOpVwW0ZsM0BHc0sMk6EyzLYw-lgQlpQtM-pjYyv9MJAVqiwM735INz_\/exec"/);
 assert.ok(fs.existsSync(path.join(root, "privacy/index.html")));
 assert.ok(fs.existsSync(path.join(root, "terms/index.html")));
 assert.deepEqual(
@@ -66,4 +66,4 @@ assert.deepEqual(
 );
 assert.equal(hosting.trailingSlash, true);
 
-console.log("Legal routes, disclosures, links, consent gate, and registration lock passed.");
+console.log("Legal routes, disclosures, links, consent gate, and registration endpoint passed.");
