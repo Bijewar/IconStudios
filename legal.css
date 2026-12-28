@@ -1,0 +1,249 @@
+:root {
+  color-scheme: light;
+  --soft-ivory: #FAF5F3;
+  --rose-mist: #E8D1D3;
+  --dusty-rose: #C49A9F;
+  --deep-rose: #91676F;
+  --icon-black: #111111;
+  --pure-white: #FFFFFF;
+  --text-muted: #4A3D40;
+  --border-hairline: rgba(17, 17, 17, 0.14);
+  --border-rose: rgba(145, 103, 111, 0.32);
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--soft-ivory);
+  color: var(--icon-black);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--deep-rose);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--icon-black);
+}
+
+:focus-visible {
+  outline: 2px solid var(--icon-black);
+  outline-offset: 3px;
+}
+
+.legal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--border-rose);
+  background: rgba(250, 245, 243, 0.97);
+}
+
+.legal-header-inner,
+.legal-footer-inner {
+  display: flex;
+  width: min(100% - 2rem, 1020px);
+  margin-inline: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.legal-header-inner {
+  min-height: 68px;
+}
+
+.legal-brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.legal-brand img {
+  display: block;
+  width: 150px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.legal-nav,
+.legal-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.82rem;
+}
+
+.legal-nav a,
+.legal-footer-nav a {
+  color: var(--icon-black);
+  text-decoration: none;
+}
+
+.legal-nav a[aria-current="page"] {
+  color: var(--deep-rose);
+  font-weight: 700;
+}
+
+.legal-main {
+  width: min(100% - 2rem, 820px);
+  margin: clamp(2rem, 6vw, 4.5rem) auto;
+}
+
+.legal-kicker {
+  margin: 0 0 0.5rem;
+  color: var(--deep-rose);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.legal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 8vw, 4.7rem);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.legal-intro {
+  max-width: 66ch;
+  margin: 1rem 0 0;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+}
+
+.legal-updated {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.legal-content {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--border-rose);
+  border-radius: 14px;
+  background: var(--pure-white);
+  box-shadow: 0 8px 26px rgba(17, 17, 17, 0.045);
+}
+
+.legal-content section + section {
+  margin-top: 1.8rem;
+  padding-top: 1.45rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.legal-content h2 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.legal-content p {
+  margin: 0.5rem 0 0;
+}
+
+.legal-content ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.legal-content li + li {
+  margin-top: 0.35rem;
+}
+
+.legal-callout {
+  margin-top: 1.2rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--deep-rose);
+  border-radius: 0 8px 8px 0;
+  background: rgba(232, 209, 211, 0.38);
+}
+
+.legal-contact {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-rose);
+  border-radius: 8px;
+  background: var(--soft-ivory);
+}
+
+.legal-contact p + p {
+  margin-top: 0.15rem;
+}
+
+.legal-footer {
+  padding: 1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border-rose);
+  background: var(--rose-mist);
+}
+
+.legal-footer-inner {
+  flex-wrap: wrap;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.legal-footer p {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .legal-header-inner {
+    min-height: 60px;
+  }
+
+  .legal-brand img {
+    width: 126px;
+    height: 42px;
+  }
+
+  .legal-nav {
+    gap: 0.35rem 0.65rem;
+    font-size: 0.72rem;
+  }
+
+  .legal-main {
+    margin-block: 1.75rem 2.25rem;
+  }
+
+  .legal-content {
+    padding: 1.1rem;
+  }
+
+  .legal-footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

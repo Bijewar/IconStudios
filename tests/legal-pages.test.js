@@ -1,0 +1,68 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const home = read("index.html");
+const privacy = read("privacy/index.html");
+const terms = read("terms/index.html");
+const hosting = JSON.parse(read("vercel.json"));
+
+assert.match(privacy, /<title>Privacy Policy \| ICON STUDIOS<\/title>/);
+assert.match(terms, /<title>Terms of Service \| ICON STUDIOS<\/title>/);
+assert.match(privacy, /name="description"/);
+assert.match(terms, /name="description"/);
+
+for (const disclosure of [
+  "WhatsApp number",
+  "payment screenshot",
+  "registration reference",
+  "submission timestamp",
+  "payment verification status",
+  "Google Apps Script",
+  "Google Sheets",
+  "Google Drive",
+  "Google Mail",
+  "UPI PIN",
+  "Digital Personal Data Protection Act",
+  "prakharshrivastava246@gmail.com",
+  "+91 9109657525"
+]) {
+  assert.ok(privacy.toLowerCase().includes(disclosure.toLowerCase()), `privacy disclosure missing: ${disclosure}`);
+}
+
+for (const disclosure of [
+  "₹99",
+  "QR code",
+  "payment screenshot",
+  "manually",
+  "does not automatically confirm payment",
+  "Cancellation, refunds, and rescheduling",
+  "laws of India",
+  "Prakhar Shrivastava",
+  "prakharshrivastava246@gmail.com",
+  "+91 9109657525"
+]) {
+  assert.ok(terms.toLowerCase().includes(disclosure.toLowerCase()), `terms disclosure missing: ${disclosure}`);
+}
+
+assert.match(home, /href="privacy\/">Privacy Policy/);
+assert.match(home, /href="terms\/">Terms of Service/);
+assert.match(home, /id="legal-consent"[\s\S]*?type="checkbox"[\s\S]*?required/);
+assert.match(home, /validateLegalConsent\(\)/);
+assert.match(home, /!hasLegalConsent/);
+assert.match(home, /APPS_SCRIPT_URL: ""/);
+assert.ok(fs.existsSync(path.join(root, "privacy/index.html")));
+assert.ok(fs.existsSync(path.join(root, "terms/index.html")));
+assert.deepEqual(
+  hosting.rewrites.map(({ source, destination }) => [source, destination]),
+  [
+    ["/privacy", "/privacy/index.html"],
+    ["/privacy/", "/privacy/index.html"],
+    ["/terms", "/terms/index.html"],
+    ["/terms/", "/terms/index.html"]
+  ]
+);
+
+console.log("Legal routes, disclosures, links, consent gate, and registration lock passed.");

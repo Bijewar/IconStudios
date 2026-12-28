@@ -1118,6 +1118,60 @@
       margin: 0.35rem 0 0;
     }
 
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.78rem;
+    }
+
+    .footer-legal-links a,
+    .legal-consent a {
+      text-decoration: underline;
+      text-decoration-color: var(--dusty-rose);
+      text-underline-offset: 0.2em;
+    }
+
+    .footer-legal-links a:hover,
+    .legal-consent a:hover {
+      color: var(--deep-rose);
+    }
+
+    .legal-consent {
+      display: grid;
+      grid-template-columns: 1.1rem minmax(0, 1fr);
+      align-items: start;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-sm);
+      background: rgba(232, 209, 211, 0.22);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .legal-consent input {
+      width: 1rem;
+      height: 1rem;
+      margin: 0.17rem 0 0;
+      accent-color: var(--deep-rose);
+    }
+
+    .legal-consent[aria-invalid="true"] {
+      border-color: #9B1C1C;
+    }
+
+    .legal-consent-error {
+      min-height: 1.1em;
+      margin: -0.75rem 0 0;
+      color: #9B1C1C;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
     /* ==========================================================================
        10. STICKY MOBILE CTA BAR
        ========================================================================== */
@@ -1524,6 +1578,20 @@
               Your name, WhatsApp number, and payment screenshot are used only to register you, verify the ₹99 payment, and notify the ICON STUDIOS organizer. The screenshot is stored in the organizer’s private Drive folder; please crop out unrelated personal or financial information.
             </p>
 
+            <div class="legal-consent" id="legal-consent-group">
+              <input
+                id="legal-consent"
+                name="legalConsent"
+                type="checkbox"
+                required
+                aria-describedby="legal-consent-error"
+              />
+              <label for="legal-consent">
+                I agree to the <a href="terms/" target="_blank" rel="noopener">Terms of Service</a> and acknowledge the <a href="privacy/" target="_blank" rel="noopener">Privacy Policy</a>. I understand that submitting payment proof does not itself confirm payment.
+              </label>
+            </div>
+            <p id="legal-consent-error" class="legal-consent-error" role="alert"></p>
+
             <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
             <button type="submit" id="submit-btn" class="btn btn-primary">
               Submit Registration
@@ -1544,6 +1612,12 @@
         <p class="footer-title">ICON STUDIOS</p>
         <p class="footer-tagline">IN CHASE OF NAME</p>
         <p class="footer-location">Beside Aura Mall, Trilanga, Bhopal</p>
+        <nav aria-label="Legal">
+          <ul class="footer-legal-links">
+            <li><a href="privacy/">Privacy Policy</a></li>
+            <li><a href="terms/">Terms of Service</a></li>
+          </ul>
+        </nav>
       </div>
 
       <button
@@ -1700,6 +1774,9 @@
       const fullNameInput = document.getElementById("full-name");
       const whatsappInput = document.getElementById("whatsapp");
       const screenshotInput = document.getElementById("screenshot");
+      const legalConsentInput = document.getElementById("legal-consent");
+      const legalConsentGroup = document.getElementById("legal-consent-group");
+      const legalConsentError = document.getElementById("legal-consent-error");
       const submitBtn = document.getElementById("submit-btn");
       const formStatus = document.getElementById("form-status");
 
@@ -1826,6 +1903,20 @@
         return true;
       }
 
+      function validateLegalConsent() {
+        const accepted = legalConsentInput.checked;
+        legalConsentError.textContent = accepted
+          ? ""
+          : "Please accept the Terms of Service and acknowledge the Privacy Policy to continue.";
+        legalConsentGroup.setAttribute("aria-invalid", String(!accepted));
+        if (!accepted) {
+          legalConsentInput.setAttribute("aria-invalid", "true");
+        } else {
+          legalConsentInput.removeAttribute("aria-invalid");
+        }
+        return accepted;
+      }
+
       function updateFilePreview() {
         if (!validateScreenshot()) return;
         const file = screenshotInput.files[0];
@@ -1840,6 +1931,7 @@
       fullNameInput.addEventListener("blur", validateName);
       whatsappInput.addEventListener("blur", validateWhatsApp);
       screenshotInput.addEventListener("change", updateFilePreview);
+      legalConsentInput.addEventListener("change", validateLegalConsent);
 
       replaceFileBtn.addEventListener("click", () => {
         screenshotInput.click();
@@ -1957,8 +2049,9 @@
         const isNameValid = validateName();
         const isWaValid = validateWhatsApp();
         const isFileValid = validateScreenshot();
+        const hasLegalConsent = validateLegalConsent();
 
-        if (!isNameValid || !isWaValid || !isFileValid) {
+        if (!isNameValid || !isWaValid || !isFileValid || !hasLegalConsent) {
           showFormStatus("error", "Please correct the highlighted fields before submitting.");
           return;
         }
