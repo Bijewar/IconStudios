@@ -64,5 +64,6 @@ assert.deepEqual(
     ["/terms/", "/terms/index.html"]
   ]
 );
+assert.equal(hosting.trailingSlash, true);
 
 console.log("Legal routes, disclosures, links, consent gate, and registration lock passed.");
