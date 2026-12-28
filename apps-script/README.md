@@ -53,6 +53,15 @@ email are private values: do not commit them or place them in `index.html`.
     select **Edit** on the active deployment, change **Version** to
     **New version**, and **Deploy**.
 
+## Diagnose a generic server error
+
+If a valid test receives `We could not complete your registration`, add an
+optional Script Property named `DEBUG_MODE` with the value `true`, then deploy
+a New version and retry once. The response will include a redacted server
+exception; no Sheet, Drive, or email credentials are included. After diagnosis,
+set `DEBUG_MODE` to `false` or remove the property and deploy a final New
+version. Leaving debug mode enabled is not recommended.
+
 ## Deploy this reviewed code
 
 The reviewed source now adds `doGet` health reporting, timestamp/nonce

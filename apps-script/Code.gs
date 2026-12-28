@@ -42,11 +42,25 @@ function doPost(event) {
     return responsePage_(nonce, result);
   } catch (error) {
     console.error(error && error.stack ? error.stack : error);
-    const message = error instanceof RegistrationError_
-      ? error.message
-      : "We could not complete your registration. Your details are preserved; please retry.";
+    const debugMode = PropertiesService.getScriptProperties().getProperty("DEBUG_MODE") === "true";
+    let message;
+    if (error instanceof RegistrationError_) {
+      message = error.message;
+    } else if (debugMode) {
+      message = "Server error: " + sanitizePublicError_(error);
+    } else {
+      message = "We could not complete your registration. Your details are preserved; please retry.";
+    }
     return responsePage_(nonce, { ok: false, error: message });
   }
+}
+
+function sanitizePublicError_(error) {
+  const raw = error && error.message ? String(error.message) : String(error || "Unknown server error");
+  return raw
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\b[a-zA-Z0-9_-]{20,}\b/g, "[redacted]")
+    .slice(0, 500);
 }
 
 function registerParticipant_(payload) {
