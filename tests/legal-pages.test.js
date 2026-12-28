@@ -53,6 +53,15 @@ assert.match(home, /id="legal-consent"[\s\S]*?type="checkbox"[\s\S]*?required/);
 assert.match(home, /validateLegalConsent\(\)/);
 assert.match(home, /!hasLegalConsent/);
 assert.match(home, /APPS_SCRIPT_URL: "https:\/\/script\.google\.com\/macros\/s\/AKfycby6v03KLL-XxOpVwW0ZsM0BHc0sMk6EyzLYw-lgQlpQtM-pjYyv9MJAVqiwM735INz_\/exec"/);
+assert.match(home, /Designed &amp; Developed by\s*<a[\s\S]*?href="https:\/\/www\.instagram\.com\/manas\.bijewar\/"[\s\S]*?target="_blank"[\s\S]*?rel="noopener noreferrer"[\s\S]*?>Manas Bijewar<\/a>/);
+assert.match(home, /Want a website like this for your business\?/);
+assert.match(home, /class="developer-cta-button"[\s\S]*?href="https:\/\/ig\.me\/m\/manas\.bijewar"[\s\S]*?target="_blank"[\s\S]*?rel="noopener noreferrer"/);
+assert.match(home, /Let's Build Something Together[\s\S]*?developer-cta-arrow/);
+assert.match(home, /If DMs aren't available, visit my Instagram profile\./);
+assert.match(home, /\.developer-cta-button\s*\{[^}]*min-height:\s*44px/s);
+assert.match(home, /@media \(min-width: 720px\)\s*\{\s*\.developer-signature/);
+assert.match(home, /@media \(max-width: 480px\)\s*\{\s*\.developer-cta-actions/);
+assert.match(home, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.developer-cta-button/);
 assert.ok(fs.existsSync(path.join(root, "privacy/index.html")));
 assert.ok(fs.existsSync(path.join(root, "terms/index.html")));
 assert.deepEqual(
@@ -66,4 +75,4 @@ assert.deepEqual(
 );
 assert.equal(hosting.trailingSlash, true);
 
-console.log("Legal routes, disclosures, links, consent gate, and registration endpoint passed.");
+console.log("Legal pages, registration endpoint, and developer Instagram links passed.");
