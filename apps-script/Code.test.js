@@ -24,6 +24,7 @@ function payload(overrides = {}) {
       mimeType: "image/jpeg",
       name: "receipt.jpg"
     },
+    timestamp: Date.now(),
     website: "",
     ...overrides
   };
@@ -32,6 +33,10 @@ function payload(overrides = {}) {
 assert.equal(context.normalizeWhatsApp_("98765 43210"), "+919876543210");
 assert.equal(context.normalizeWhatsApp_("+919876543210"), "+919876543210");
 assert.equal(context.normalizeWhatsApp_("1234567890"), null);
+assert.equal(context.sanitizeSheetText_("=SUM(A1:A2)"), "'=SUM(A1:A2)");
+assert.equal(context.sanitizeSheetText_("+919876543210"), "'+919876543210");
+assert.equal(context.sanitizeSheetText_("@TEST"), "'@TEST");
+assert.equal(context.sanitizeSheetText_("  Normal name  "), "  Normal name  ");
 
 assert.doesNotThrow(() => context.validatePayload_(payload()));
 assert.throws(() => context.validatePayload_(payload({ amountInr: 100 })), /₹99/);

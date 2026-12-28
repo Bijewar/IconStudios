@@ -53,6 +53,28 @@ email are private values: do not commit them or place them in `index.html`.
     select **Edit** on the active deployment, change **Version** to
     **New version**, and **Deploy**.
 
+## Deploy this reviewed code
+
+The reviewed source now adds `doGet` health reporting, timestamp/nonce
+validation, formula-safe text writes, WhatsApp text-column handling, endpoint
+rate limiting, private-Drive checks, duplicate handling, and server-side
+validation. Replace the deployed `Code.gs` with this repository's
+`apps-script/Code.gs` and deploy a **New version** before live testing.
+
+Do not change the frontend `APPS_SCRIPT_URL` to the live deployment URL until
+the owner verifies all of the following in a real test record:
+
+1. A valid `/exec` response includes a new registration reference.
+2. One row appears in the Sheet with `Payment Status = Pending Verification`.
+3. The screenshot appears in the private Drive folder and is not public.
+4. The organizer email arrives with the screenshot attached.
+5. Re-submitting the same idempotency key creates no duplicate row or file.
+6. Invalid MIME types and files over 5 MB create no row or file.
+7. The test row and Drive file are deleted after verification.
+
+The repository stores the deployed URL as `DEPLOYED_APPS_SCRIPT_URL` but keeps
+`APPS_SCRIPT_URL` empty until verification passes.
+
 Do not put Sheet IDs, Drive IDs, email credentials, or other private settings in
 the public page. The script reads them from Script Properties. Keep the Drive
 folder private and limit Sheet access to the organizer. The web app is public by

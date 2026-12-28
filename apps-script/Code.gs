@@ -12,6 +12,18 @@ const REGISTRATION_HEADERS_ = [
 ];
 const MAX_SCREENSHOT_BYTES_ = 5 * 1024 * 1024;
 const PAYMENT_STATUS_ = "Pending Verification";
+const MAX_PAYLOAD_BYTES_ = 8 * 1024 * 1024;
+
+function doGet() {
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      ok: true,
+      service: "ICON STUDIOS Registration",
+      status: "deployed",
+      paymentStatus: PAYMENT_STATUS_
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
 function doPost(event) {
   let nonce = event && event.parameter && typeof event.parameter.nonce === "string"
@@ -19,7 +31,7 @@ function doPost(event) {
     : "";
   try {
     const rawPayload = event && event.parameter && event.parameter.payload;
-    if (typeof rawPayload !== "string" || rawPayload.length > 8 * 1024 * 1024) {
+    if (typeof rawPayload !== "string" || rawPayload.length > MAX_PAYLOAD_BYTES_) {
       throw new RegistrationError_("Invalid registration request.");
     }
     const payload = JSON.parse(rawPayload);
@@ -40,6 +52,7 @@ function doPost(event) {
 function registerParticipant_(payload) {
   validatePayload_(payload);
   const config = getConfiguration_();
+  enforceEndpointRateLimit_(payload);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
 
@@ -55,7 +68,11 @@ function registerParticipant_(payload) {
       return notifyAndResult_(sheet, existingKeyRow, config);
     }
 
-    const existingPhone = rows.find((row) => row[4] === payload.whatsapp);
+    const existingPhone = rows.find((row) => {
+      const saved = String(row[4] || "").replace(/^['"]/, "");
+      return normalizeWhatsApp_(saved) === payload.whatsapp ||
+        saved === payload.whatsapp;
+    });
     if (existingPhone) {
       throw new RegistrationError_(
         "A registration with this WhatsApp number has already been received. Contact the organizer if you need help."
@@ -77,20 +94,25 @@ function registerParticipant_(payload) {
 
     const row = [
       new Date(),
-      registrationReference,
-      payload.idempotencyKey,
-      payload.fullName.trim(),
-      payload.whatsapp,
+      sanitizeSheetText_(registrationReference),
+      sanitizeSheetText_(payload.idempotencyKey),
+      sanitizeSheetText_(payload.fullName.trim()),
+      sanitizeSheetText_(payload.whatsapp),
       99,
-      PAYMENT_STATUS_,
+      sanitizeSheetText_(PAYMENT_STATUS_),
       uploadedFile.getId(),
-      fileName,
+      sanitizeSheetText_(fileName),
       "Pending"
     ];
     sheet.appendRow(row);
     rowPersisted = true;
     SpreadsheetApp.flush();
     const savedRow = sheet.getLastRow();
+    sheet.getRange(savedRow, 4, 1, 2).setNumberFormat("@");
+    sheet.getRange(savedRow, 5).setNumberFormat("@").setValue(payload.whatsapp);
+    sheet.getRange(savedRow, 7).setNumberFormat("@");
+    row[3] = payload.fullName.trim();
+    row[4] = payload.whatsapp;
 
     return notifyAndResult_(sheet, {
       rowNumber: savedRow,
@@ -137,6 +159,11 @@ function validatePayload_(payload) {
   if (typeof payload.nonce !== "string" || !/^[a-f0-9]{32,64}$/i.test(payload.nonce)) {
     throw new RegistrationError_("Invalid registration request.");
   }
+  if (typeof payload.timestamp !== "number" ||
+      !Number.isFinite(payload.timestamp) ||
+      Math.abs(Date.now() - payload.timestamp) > 5 * 60 * 1000) {
+    throw new RegistrationError_("The registration request has expired. Refresh the page and retry.");
+  }
   if (!payload.screenshot ||
       typeof payload.screenshot.base64 !== "string" ||
       typeof payload.screenshot.mimeType !== "string" ||
@@ -152,6 +179,30 @@ function normalizeWhatsApp_(raw) {
   if (/^91[6-9]\d{9}$/.test(cleaned)) return "+" + cleaned;
   if (/^\+91[6-9]\d{9}$/.test(cleaned)) return cleaned;
   return null;
+}
+
+function sanitizeSheetText_(value) {
+  let text = String(value == null ? "" : value);
+  text = text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "");
+  if (/^[=+\-@\t\r]/.test(text)) {
+    text = "'" + text;
+  }
+  return text;
+}
+
+function enforceEndpointRateLimit_(payload) {
+  const phoneDigest = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    payload.whatsapp,
+    Utilities.Charset.UTF_8
+  ).map((byte) => ("0" + (byte & 0xff).toString(16)).slice(-2)).join("").slice(0, 16);
+  const key = "icon-rate-" + phoneDigest;
+  const cache = CacheService.getScriptCache();
+  const count = Number(cache.get(key) || "0");
+  if (count >= 5) {
+    throw new RegistrationError_("Too many registration attempts for this WhatsApp number. Please wait 10 minutes and retry.");
+  }
+  cache.put(key, String(count + 1), 600);
 }
 
 function decodeScreenshot_(screenshot) {
@@ -227,12 +278,14 @@ function notifyAndResult_(sheet, savedRow, config) {
     try {
       const file = DriveApp.getFileById(values[7]);
       const subject = "ICON STUDIOS workshop registration — " + reference;
+      const participantName = String(values[3] || "").replace(/^['"]/, "");
+      const participantWhatsApp = String(values[4] || "").replace(/^['"]/, "");
       const body = [
         "A workshop registration has been received.",
         "",
         "Reference: " + reference,
-        "Name: " + values[3],
-        "WhatsApp: " + values[4],
+        "Name: " + participantName,
+        "WhatsApp: " + participantWhatsApp,
         "Service fee: ₹" + values[5],
         "Payment status: " + PAYMENT_STATUS_,
         "",

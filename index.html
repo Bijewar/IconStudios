@@ -1586,6 +1586,7 @@
         TIME_TEXT: "5:00–7:00 PM IST",
         LOCATION_PUBLIC: "ICON STUDIOS, Beside Aura Mall, Trilanga, Bhopal",
         FEE_INR: 99,
+        DEPLOYED_APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycby6v03KLL-XxOpVwW0ZsM0BHc0sMk6EyzLYw-lgQlpQtM-pjYyv9MJAVqiwM735INz_/exec",
         APPS_SCRIPT_URL: "",
         MAX_FILE_BYTES: 5 * 1024 * 1024, // 5 MB
         ALLOWED_MIME_TYPES: ["image/jpeg", "image/png", "image/webp"],
@@ -1914,7 +1915,7 @@
           }
           function onMessage(event) {
             const trustedOrigin = event.origin === "https://script.google.com" ||
-              event.origin.endsWith(".googleusercontent.com");
+              /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(event.origin);
             if (!trustedOrigin || !event.data ||
                 event.data.source !== "icon-studios-registration" ||
                 event.data.nonce !== payload.nonce) return;
@@ -1981,10 +1982,12 @@
             whatsapp: normalizeIndianWhatsApp(whatsappInput.value.trim()),
             amountInr: EVENT_CONFIG.FEE_INR,
             screenshot: await readScreenshot(screenshotInput.files[0]),
+            timestamp: Date.now(),
             website: document.getElementById("website").value
           });
 
-          if (data.ok === true && data.registrationId &&
+          if (data.ok === true &&
+              /^ICON-[0-9]{8}-[0-9]{6}-[A-Z0-9]{32}$/.test(data.registrationId) &&
               data.paymentStatus === "Pending Verification") {
             showFormStatus("success", "Registration received! Your payment will be manually verified by the ICON STUDIOS team.");
             document.getElementById("qr-status-note").textContent =
