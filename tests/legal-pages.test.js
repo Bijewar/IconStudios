@@ -55,7 +55,7 @@ assert.match(home, /!hasLegalConsent/);
 assert.match(home, /APPS_SCRIPT_URL: "https:\/\/script\.google\.com\/macros\/s\/AKfycby6v03KLL-XxOpVwW0ZsM0BHc0sMk6EyzLYw-lgQlpQtM-pjYyv9MJAVqiwM735INz_\/exec"/);
 assert.doesNotMatch(home, /Designed &amp; Developed by|Manas Bijewar|developer-profile-fallback/);
 assert.match(home, /Want a website like this or more for your business\?/);
-assert.match(home, /class="developer-cta-button"[\s\S]*?href="https:\/\/ig\.me\/m\/manas\.bijewar"[\s\S]*?target="_blank"[\s\S]*?rel="noopener noreferrer"/);
+assert.match(home, /class="developer-cta-button"[^>]*href="https:\/\/www\.instagram\.com\/manas\.bijewar\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
 assert.match(home, /<span>Let's build something together<\/span>\s*<span class="developer-cta-arrow"/);
 assert.match(home, /\.developer-cta-button\s*\{[^}]*min-height:\s*44px/s);
 assert.match(home, /@media \(min-width: 720px\)\s*\{\s*\.developer-cta\s*\{/);
