@@ -1105,7 +1105,7 @@
       color: var(--deep-rose);
     }
 
-    .developer-signature {
+    .developer-cta {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -1115,40 +1115,10 @@
       border-top: 1px solid var(--border-rose);
     }
 
-    .developer-credit {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-    }
-
-    .developer-credit a {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      color: var(--deep-rose);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
-
-    .developer-cta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
-    }
-
     .developer-cta-prompt {
       margin: 0;
       color: var(--text-muted);
       font-size: 0.76rem;
-    }
-
-    .developer-cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem 0.8rem;
     }
 
     .developer-cta-button {
@@ -1190,17 +1160,8 @@
       transform: translate(2px, -2px);
     }
 
-    .developer-profile-fallback {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      text-underline-offset: 0.2em;
-    }
-
     @media (min-width: 720px) {
-      .developer-signature {
+      .developer-cta {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
@@ -1215,17 +1176,8 @@
     }
 
     @media (max-width: 480px) {
-      .developer-cta-actions {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
       .developer-cta-button {
         width: 100%;
-      }
-
-      .developer-profile-fallback {
-        align-self: flex-start;
       }
     }
 
@@ -1674,42 +1626,23 @@
       </button>
     </div>
 
-    <div class="container developer-signature">
-      <p class="developer-credit">
-        Designed &amp; Developed by
-        <a
-          href="https://www.instagram.com/manas.bijewar/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Manas Bijewar on Instagram (opens in a new tab)"
-        >Manas Bijewar</a>
-      </p>
-      <div class="developer-cta">
-        <p class="developer-cta-prompt">Want a website like this for your business?</p>
-        <div class="developer-cta-actions">
-          <a
-            class="developer-cta-button"
-            href="https://ig.me/m/manas.bijewar"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Let's Build Something Together on Instagram Direct (opens in a new tab)"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
-            </svg>
-            <span>Let's Build Something Together</span>
-            <span class="developer-cta-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a
-            class="developer-profile-fallback"
-            href="https://www.instagram.com/manas.bijewar/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >If DMs aren't available, visit my Instagram profile.</a>
-        </div>
-      </div>
+    <div class="container developer-cta">
+      <p class="developer-cta-prompt">Want a website like this or more for your business?</p>
+      <a
+        class="developer-cta-button"
+        href="https://ig.me/m/manas.bijewar"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Let's build something together on Instagram Direct (opens in a new tab)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Let's build something together</span>
+        <span class="developer-cta-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
 
   </footer>
